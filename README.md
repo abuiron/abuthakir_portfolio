@@ -1,42 +1,33 @@
-# Abuthakir's Portfolio
+# Abuthakir S · Portfolio
 
-Welcome to my personal portfolio! This repository showcases my projects, skills, and experiences as a developer.
+Live: https://abuthakir.netlify.app/
 
-## Home Page
- ![homepage](https://github.com/abuiron/abuthakir-portfolio/blob/main/public/front.png?raw=true)
+Software Engineer (SDE-I) at Assure Technologies, Dubai. I build fintech products end to end: pay-ins and payouts, KYC/KYB, microservices, AWS, Kubernetes, Terraform and AI agents.
 
+## The site is a guided tour
+| Chapter | What happens |
+| --- | --- |
+| 00 Intro | Loader, then the name assembles letter by letter over a 3D particle globe. |
+| 01 Who I am | A pinned statement lights up word by word as you scroll, then three roles: Builder, Operator, Lead. |
+| 02 Skill tour | Seven skill groups, pinned. The particles morph into each group's shape (browser windows, service graph, card, database, cloud, CI/CD loop, neural net) while the tools orbit around it. |
+| 03 How I deliver | A ring that turns with scroll: design, build, integrate, ship, operate, automate. |
+| 04 Work | A horizontal project tour. Every project opens a full-screen case study with an animated architecture flow. |
+| 05 Journey | A path that draws itself from 2023 to SDE-I today. |
+| 06 Under pressure | Three real production incidents replayed as typing terminals. |
+| 07 Contact | Email, links and résumé. |
 
-## Table of Contents
+## How it's built
+- **Three.js:** one full-screen particle field (`src/components/ParticleField.js`); the shapes and the per-chapter presets are in `src/three/shapes.js`. Sections choose a preset with `data-scene`.
+- **anime.js:** intros, letter splits, counters, the cursor, menus, SVG line drawing and motion paths.
+- **Scroll engine:** `src/lib/scroll.js` runs a single requestAnimationFrame loop that feeds smoothed progress to the pinned chapters.
+- **Content:** all text lives in `src/data/profile.js`.
+- **Accessibility:** visitors who prefer reduced motion get a still page with all content shown.
 
-- [About Me](#about-me)
-- [Skills](#skills)
-- [Contact](#contact)
-- [License](#license)
+## Run
+```bash
+npm install
+npm start        # http://localhost:3000
+npm run build    # production build in /build (Netlify publish directory)
+```
 
-## About Me
-
-I am a passionate developer with experience in MERN STACK DEVELOPER. I enjoy building innovative solutions and continuously learning new technologies to enhance my skill set.
-
-## Projects
-
-*For a comprehensive list of my projects, please visit my [portfolio website](https://abuthakir.netlify.app/).*
-
-## Skills
-
-- **Programming Languages:** Python, Java, Javascript.
-- **Frameworks and Libraries:** React.js, Node.js, Express.js, Bootstrap, TailwindCss.
-- **Database:** MySql, MongoDB.
-- **Tools and Platforms:** VS-code, Post Man, API, Git, GitHub, Figma.
-- **Other Skills:** Html, Css, Wordpress, Tablau, MSexcel, Networking.
-
-## Contact
-
-Feel free to reach out to me via:
-
-- **Email:** [abuiron80@gmail.com](mailto:abuiron80@gmail.com)
-- **LinkedIn:** [Abuthakir-s](https://www.linkedin.com/in/abuthakir-s)
-
-## License
-
-This repository is licensed under the [MIT License](LICENSE).
-
+Netlify sets `CI=true`, so ESLint warnings fail the build. Run `CI=true npm run build` before pushing.

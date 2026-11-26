@@ -1,58 +1,64 @@
-import { ThemeProvider } from "styled-components";
-import { useState, useEffect } from "react";
-import { darkTheme, lightTheme } from './utils/Themes.js'
-import Navbar from "./components/Navbar";
-import './App.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import HeroSection from "./components/HeroSection";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Experience from "./components/Experience";
-import Education from "./components/Education";
-import ProjectDetails from "./components/ProjectDetails";
-import styled from "styled-components";
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import Loader from './components/Loader';
+import Cursor from './components/Cursor';
+import Nav from './components/Nav';
+import Hero from './components/Hero';
+import Who from './components/Who';
+import SkillTour from './components/SkillTour';
+import Delivery from './components/Delivery';
+import WorkTour from './components/WorkTour';
+import CaseStudy from './components/CaseStudy';
+import Journey from './components/Journey';
+import Proof from './components/Proof';
+import Beyond from './components/Beyond';
+import Contact from './components/Contact';
+import { projects } from './data/profile';
+import { watchSections } from './lib/scroll';
 
-const Body = styled.div`
-  background-color: ${({ theme }) => theme.bg};
-  width: 100%;
-  overflow-x: hidden;
-`
+const ParticleField = lazy(() => import('./components/ParticleField'));
 
-const Wrapper = styled.div`
-  background: linear-gradient(38.73deg, rgba(204, 0, 187, 0.15) 0%, rgba(201, 32, 184, 0) 50%), linear-gradient(141.27deg, rgba(0, 70, 209, 0) 50%, rgba(0, 70, 209, 0.15) 100%);
-  width: 100%;
-  clip-path: polygon(0 0, 100% 0, 100% 100%,30% 98%, 0 100%);
-`
-function App() {
-  const [darkMode, setDarkMode] = useState(true);
-  const [openModal, setOpenModal] = useState({ state: false, project: null });
-  console.log(openModal)
+export default function App() {
+  const [open, setOpen] = useState(null); // { id, origin }
+
+  useEffect(() => {
+    document.documentElement.classList.add('js');
+    return watchSections();
+  }, []);
+
+  const openCase = useCallback((id, e) => {
+    const origin = e && e.clientX ? { x: e.clientX, y: e.clientY } : null;
+    setOpen({ id, origin });
+  }, []);
+  const closeCase = useCallback(() => setOpen(null), []);
+  const navCase = useCallback((dir) => {
+    setOpen((o) => {
+      if (!o) return o;
+      const i = projects.findIndex((p) => p.id === o.id);
+      return { ...o, id: projects[(i + dir + projects.length) % projects.length].id };
+    });
+  }, []);
+
   return (
-    <ThemeProvider theme={darkMode ? darkTheme : lightTheme}>
-      <Router >
-        <Navbar />
-        <Body>
-          <HeroSection />
-          <Wrapper>
-            <Skills />
-            <Experience />
-          </Wrapper>
-          <Projects openModal={openModal} setOpenModal={setOpenModal} />
-          <Wrapper>
-            <Education />
-            <Contact />
-          </Wrapper>
-          <Footer />
-          {openModal.state &&
-            <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />
-          }
-        </Body>
-      </Router>
-    </ThemeProvider>
+    <>
+      <Loader />
+      <Suspense fallback={null}>
+        <ParticleField />
+      </Suspense>
+      <div className="vignette" aria-hidden="true" />
+      <Cursor />
+      <Nav />
+      <main>
+        <Hero />
+        <Who />
+        <SkillTour onOpen={openCase} />
+        <Delivery />
+        <WorkTour onOpen={openCase} />
+        <Journey />
+        <Proof />
+        <Beyond />
+        <Contact />
+      </main>
+      {open && <CaseStudy id={open.id} origin={open.origin} onClose={closeCase} onNav={navCase} />}
+    </>
   );
 }
-
-export default App;
