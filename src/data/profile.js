@@ -10,7 +10,7 @@ export const person = {
   email: 'abuiron80@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abuthakir-s/',
   github: 'https://github.com/abuiron',
-  resume: 'https://drive.google.com/file/d/1UQkTVxDiyeAjzW0bXe4F3_3EP-CQJ6EG/view?usp=drivesdk',
+  resume: 'https://drive.google.com/file/d/1-QjvTyOWzQenUXMdZx75u94Kiv60SXlw/view?usp=drivesdk',
   openTo: 'Software Engineering, FinTech, DevOps and AI roles · UAE/GCC or remote',
   // rotating word in the hero: "I build ___"
   builds: ['payment systems', '3D web experiences', 'microservices', 'cloud infrastructure', 'AI agents', 'products that ship'],
