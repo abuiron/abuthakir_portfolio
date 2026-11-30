@@ -43,7 +43,37 @@ function MicroArt() {
           <text x={x} y={y + 4} textAnchor="middle" fontSize="10" fill={C.text} fontFamily="JetBrains Mono">{`s${i + 1}`}</text>
         </g>
       ))}
-      <text x="20" y="210" fontSize="10" fill={C.dim} fontFamily="JetBrains Mono">8 services · 1 payment gateway</text>
+      <text x="20" y="210" fontSize="10" fill={C.dim} fontFamily="JetBrains Mono">8+ services · WebSockets · 1 payment gateway</text>
+    </svg>
+  );
+}
+
+// LOOKSMATTER: storefront → API gateway → services, each with its own store.
+function GatewayArt() {
+  const nodes = [
+    { x: 2, y: 97, w: 76, label: 'Storefront', stroke: C.cyan },
+    { x: 104, y: 94, w: 72, h: 36, label: 'API gateway', stroke: C.orange, fill: '#140f09', color: C.amber },
+    { x: 215, y: 47, w: 80, label: 'core', stroke: C.cyan },
+    { x: 215, y: 147, w: 80, label: 'orders', stroke: C.cyan },
+    { x: 318, y: 47, w: 66, label: 'MongoDB', stroke: C.line },
+    { x: 318, y: 147, w: 66, label: 'UPI', stroke: C.amber, color: C.amber },
+  ];
+  return (
+    <svg viewBox="0 0 400 225">
+      <path className="flow" d="M40 112 L140 112 C 190 112, 205 162, 255 162 L351 162" fill="none" stroke={C.line} strokeWidth="2" />
+      <path className="flow" d="M140 112 C 190 112, 205 62, 255 62 L351 62" fill="none" stroke={C.line} strokeWidth="2" />
+      {/* packets travel under the boxes, so they show only between services */}
+      {[0, 1, 2].map((k) => <circle key={k} className="packet" r="4.5" style={{ opacity: 0 }} fill={k === 1 ? C.amber : '#7fe8ff'} />)}
+      {nodes.map((n) => {
+        const h = n.h || 30;
+        return (
+          <g key={n.label} className="node">
+            <rect x={n.x} y={n.y} width={n.w} height={h} rx="7" fill={n.fill || '#0d121c'} stroke={n.stroke} strokeWidth="1.4" />
+            <text x={n.x + n.w / 2} y={n.y + h / 2 + 4} textAnchor="middle" fontSize="10" fill={n.color || C.text} fontFamily="JetBrains Mono">{n.label}</text>
+          </g>
+        );
+      })}
+      <text x="20" y="210" fontSize="10" fill={C.dim} fontFamily="JetBrains Mono">gateway · 2 services · DB per service · UPI</text>
     </svg>
   );
 }
@@ -108,7 +138,7 @@ function StoresArt() {
   );
 }
 
-const ARTS = { payments: PaymentsArt, micro: MicroArt, iac: IacArt, mobile: MobileArt, stores: StoresArt };
+const ARTS = { payments: PaymentsArt, micro: MicroArt, gateway: GatewayArt, iac: IacArt, mobile: MobileArt, stores: StoresArt };
 
 export default function WorkArt({ kind, image, title }) {
   const ref = useRef(null);
