@@ -30,7 +30,7 @@ export default function Beyond() {
         <div className="by-copy">
           <p className="eyebrow by-anim">Beyond the job title</p>
           <h2 id="by-title" className="h2 by-anim">I learn in public,<br /><span className="grad-text">and I practise daily.</span></h2>
-          <p className="lead by-anim">I write about the real problems I hit at work every day on LinkedIn: what broke, how I found it and what I changed. I keep my fundamentals sharp with DSA in Java.</p>
+          <p className="lead by-anim">I write about the real problems I hit at work every day on LinkedIn: what broke, how I found it and what I changed. I keep my fundamentals sharp with DSA in Java and C/C++.</p>
           <div className="by-tiles">
             {beyond.map((b) => (
               <div className="bt card" key={b.title}>

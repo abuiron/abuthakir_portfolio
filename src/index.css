@@ -447,6 +447,105 @@ html.has-cursor .cur-ring { display: block; }
 .rail-step b i { display: block; height: 100%; background: var(--c); transform-origin: left; transform: scaleX(0); }
 .rail-step.on,
 .rail-step:hover { color: var(--text); }
+.orb-in { display: inline-flex; align-items: center; gap: 8px; }
+.tour-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tour-langs .mono-sm { margin-right: 4px; }
+
+/* ---------- tech logos (TechIcon) ---------- */
+.ti-img,
+.ti-glyph { display: block; flex: none; object-fit: contain; user-select: none; }
+.ti-mono { filter: brightness(0) invert(1); opacity: 0.92; }
+.ti-glyph { color: var(--acc, var(--amber)); }
+.ti-solid { color: #fff; border-radius: 24%; padding: 2px; }
+.tchip { gap: 7px; }
+
+/* ---------- all my skills (marquee) ---------- */
+.stack { position: relative; padding: 130px 0 120px; overflow: hidden; }
+.stack-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.stack-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid var(--line2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.stack-toggle button { position: relative; z-index: 1; padding: 10px 18px; border-radius: 999px; color: var(--muted); transition: color 0.3s; }
+.stack-toggle button[aria-pressed='true'] { color: #111; }
+.stack-toggle i {
+  position: absolute; top: 4px; bottom: 4px; left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--grad);
+  transition: transform 0.5s var(--ease);
+}
+.stack-rows { margin-top: 64px; border-top: 1px solid var(--line); }
+.srow {
+  display: grid;
+  grid-template-columns: minmax(210px, 18vw) 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s;
+}
+.srow:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 7%, transparent), transparent 70%); }
+.srow-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 18px 0 max(var(--gutter), calc((100vw - 1240px) / 2));
+  position: relative;
+  z-index: 2;
+}
+.srow-n { font: 500 11px/1 var(--mono); color: var(--acc); }
+.srow-label strong { font: 600 15px/1.25 var(--display); letter-spacing: -0.01em; color: #dfe4ec; transition: color 0.3s; }
+.srow:hover .srow-label strong { color: var(--acc); }
+.srow-count { font: 500 11px/1 var(--mono); color: var(--dim); }
+.srow-view {
+  overflow: hidden;
+  padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.strack { display: flex; width: max-content; will-change: transform; }
+.sset { display: flex; gap: 12px; padding-right: 12px; transform: skewX(var(--skew, 0deg)); }
+.tk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: linear-gradient(180deg, rgba(22, 27, 39, 0.85), rgba(11, 14, 21, 0.85));
+  white-space: nowrap;
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.4s var(--ease);
+}
+.tk-ico {
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05) 72%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 0.5s var(--ease), background 0.3s;
+}
+.tk-name { font: 500 14px/1 var(--body); color: #e6eaf1; letter-spacing: -0.005em; }
+.tk:hover { border-color: color-mix(in srgb, var(--acc) 70%, transparent); box-shadow: 0 10px 30px -12px var(--acc); transform: translateY(-3px); }
+.tk:hover .tk-ico { transform: rotate(-8deg) scale(1.12); background: color-mix(in srgb, var(--acc) 16%, transparent); }
+.tk-lg { padding: 9px 22px 9px 9px; gap: 12px; }
+.tk-lg .tk-ico { width: 44px; height: 44px; }
+.tk-lg .tk-name { font: 600 18px/1 var(--display); letter-spacing: -0.01em; }
+.srow-lg .srow-view { padding: 22px 0; }
+
+/* grid view: everything at once, no motion */
+.stack.is-grid .srow-view { -webkit-mask-image: none; mask-image: none; padding-right: var(--gutter); }
+.stack.is-grid .strack { width: auto; transform: none !important; }
+.stack.is-grid .sset { flex-wrap: wrap; padding-right: 0; transform: none; }
+.js .st-anim,
+.js .srow { opacity: 0; }
 
 /* ---------- 03 delivery ---------- */
 .delivery { position: relative; }
@@ -689,10 +788,21 @@ html.has-cursor .cur-ring { display: block; }
   .tour-title { font-size: clamp(2rem, 9vw, 3rem); }
   .tour-does { gap: 6px; margin-top: 16px; font-size: 0.94rem; }
   .tour-proof { margin-top: 16px; }
-  .orb-in { font-size: 11px; padding: 6px 10px; }
+  .orb-in { font-size: 11px; padding: 6px 10px; gap: 6px; }
+  .orb-in .ti-img,
+  .orb-in .ti-glyph { width: 14px; height: 14px; }
+  .tour-langs { display: none; }
   .tour-rail { gap: 6px; padding-bottom: 18px; }
   .rail-step span { display: none; }
   .rail-step b { height: 3px; }
+
+  .stack { padding: 90px 0 80px; }
+  .stack-rows { margin-top: 44px; }
+  .srow { grid-template-columns: 1fr; }
+  .srow-label { padding: 16px var(--gutter) 0; }
+  .srow-view { padding: 12px 0 16px; }
+  .srow-lg .srow-view { padding: 14px 0 18px; }
+  .stack.is-grid .srow-view { padding-left: var(--gutter); }
 
   .dl-pin { align-items: flex-start; padding-top: 80px; }
   .dl-grid { grid-template-columns: 1fr; gap: 0; }
@@ -744,6 +854,12 @@ html.has-cursor .cur-ring { display: block; }
   .tour-does li { padding-left: 24px; }
   .proof-chip { padding: 6px 11px; font-size: 12px; }
   .tour-proof .mono-sm { width: 100%; }
+  .tk { padding: 5px 13px 5px 5px; gap: 8px; }
+  .tk-ico { width: 28px; height: 28px; }
+  .tk-name { font-size: 13px; }
+  .tk-lg .tk-ico { width: 36px; height: 36px; }
+  .tk-lg .tk-name { font-size: 15px; }
+  .stack-toggle button { padding: 9px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -770,6 +886,8 @@ html.has-cursor .cur-ring { display: block; }
   .js .bt,
   .js .ct-title .ch,
   .js .ct-anim,
+  .js .st-anim,
+  .js .srow,
   .who-meta { opacity: 1 !important; }
   .js .by-photo { clip-path: none; }
   .wd { opacity: 1 !important; }

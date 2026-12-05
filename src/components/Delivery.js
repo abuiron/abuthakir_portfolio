@@ -3,6 +3,7 @@ import { animate, stagger } from 'animejs';
 import { delivery } from '../data/profile';
 import { prefersReduced } from '../lib/motion';
 import { scrollToProgress, scrub } from '../lib/scroll';
+import { TechChip } from './TechIcon';
 
 const S = delivery.length;
 const R = 220;
@@ -70,7 +71,7 @@ export default function Delivery() {
               <h3 className="dl-title dl-anim">{step.title}</h3>
               <p className="dl-body dl-anim">{step.body}</p>
               <div className="dl-tools dl-anim">
-                {step.tools.map((t) => <span key={t} className="chip">{t}</span>)}
+                {step.tools.map((t) => <TechChip key={t} name={t} />)}
               </div>
             </div>
           </div>

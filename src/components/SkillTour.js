@@ -4,6 +4,7 @@ import { languages, projects, skillGroups } from '../data/profile';
 import { prefersReduced } from '../lib/motion';
 import { onFrame, rawProgress, scrollToProgress, scrub } from '../lib/scroll';
 import Split from './Split';
+import TechIcon, { TechChip } from './TechIcon';
 
 const G = skillGroups.length;
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
@@ -115,14 +116,17 @@ export default function SkillTour({ onOpen }) {
               </div>
             )}
             {g.key === 'backend' && (
-              <p className="tour-langs tour-fade mono-sm">Languages: {languages.join(' · ')}</p>
+              <div className="tour-langs tour-fade">
+                <span className="mono-sm">Languages</span>
+                {languages.map((l) => <TechChip key={l} name={l} accent={g.accent} />)}
+              </div>
             )}
           </div>
 
           <div className="tour-orbit" ref={orbitRef} aria-label={`${g.title} tools`} role="list" key={`o-${g.key}`}>
             {g.tools.map((t) => (
               <span key={t} className="orb" role="listitem">
-                <span className="orb-in">{t}</span>
+                <span className="orb-in"><TechIcon name={t} size={18} accent={g.accent} />{t}</span>
               </span>
             ))}
           </div>

@@ -36,7 +36,7 @@ export const roles = [
     n: '01',
     title: 'The Builder',
     line: 'I take a product from the first screen to launch day.',
-    proof: ['The complete FraudBuster UI', 'A real-time platform on 8+ microservices, end to end', '3 company websites, one with a Three.js 3D model', '10+ live e-commerce stores'],
+    proof: ['The complete FraudBuster UI', 'A real-time gaming platform on 8+ services, end to end', '3 company websites, one with a Three.js 3D model', '10+ live e-commerce stores'],
   },
   {
     n: '02',
@@ -54,9 +54,9 @@ export const roles = [
 
 export const stats = [
   { value: 10, suffix: '+', label: 'live e-commerce stores built' },
-  { value: 8, suffix: '+', label: 'microservices delivered end to end' },
+  { value: 8, suffix: '+', label: 'services in one real-time platform' },
   { value: 3, suffix: '', label: 'company websites, one with a 3D model' },
-  { value: 150, suffix: '+', label: 'DSA problems solved in Java' },
+  { value: 150, suffix: '+', label: 'DSA problems in Java and C/C++' },
 ];
 
 // The skill tour. `scene` picks the particle shape behind each group.
@@ -71,7 +71,7 @@ export const skillGroups = [
       'Interactive Three.js models people drag, zoom and click',
       'Web and mobile apps in Ionic React, Flutter and React Native',
     ],
-    tools: ['React', 'Three.js', 'Tailwind CSS', 'Redux', 'Vite', 'Material UI', 'Ant Design', 'SCSS', 'Ionic React', 'Flutter', 'React Native'],
+    tools: ['React', 'Three.js', 'Tailwind CSS', 'Redux Toolkit', 'Vite', 'Material UI', 'Ant Design', 'Bootstrap', 'SCSS', 'Ionic React', 'Flutter', 'React Native'],
     proof: ['assure', 'fraudbuster', 'alphateam', 'gadzy'],
   },
   {
@@ -81,10 +81,10 @@ export const skillGroups = [
     line: 'Services that hold up: REST APIs, WebSockets, microservices and trusted links between them.',
     does: [
       'REST APIs in Node.js and Express, with JWT auth',
-      '8+ microservices with WebSockets, delivered end to end',
+      'Node/Express services for a real-time platform, with WebSocket chat',
       'API gateway, a database per service, shared-key calls',
     ],
-    tools: ['Node.js', 'Express', 'Java', 'REST APIs', 'WebSockets', 'Microservices', 'API gateway', 'JWT', 'Webhooks', 'Python'],
+    tools: ['Node.js', 'Express', 'Java', 'Python', 'REST APIs', 'WebSockets', 'Microservices', 'API gateway', 'JWT', 'OAuth 2.0', 'Webhooks'],
     proof: ['gaming', 'looksmatter', 'p2m'],
   },
   {
@@ -93,11 +93,11 @@ export const skillGroups = [
     accent: '#ffb547',
     line: 'Money movement and identity checks, running in production.',
     does: [
-      'P2M pay-in and payout flows with webhooks and Redis',
+      'P2M pay-in and payout for merchants in multiple countries',
       'Payment gateway integration in a live product',
       'KYC/KYB: mobile-to-VPA, PAN, bank account + IFSC, GST, face match',
     ],
-    tools: ['Pay-in', 'Payout', 'Payment gateways', 'UPI', 'Webhooks', 'KYC / KYB', 'Fraud checks', 'Redis'],
+    tools: ['Pay-in / Payout', 'Payment gateways', 'UPI', 'Payment state machines', 'Webhooks', 'KYC / KYB', 'Fraud checks', 'AES-256', 'HMAC-SHA256'],
     proof: ['p2m', 'fraudbuster', 'looksmatter'],
   },
   {
@@ -108,9 +108,9 @@ export const skillGroups = [
     does: [
       'MongoDB for products, orders and app data',
       'PostgreSQL and MySQL for relational data',
-      'Redis in the payment path; Atlas replica sets in Terraform',
+      'Redis volume checks that cut DB queries; unique indexes on transaction and order IDs',
     ],
-    tools: ['MongoDB', 'PostgreSQL', 'MySQL', 'Redis', 'MongoDB Atlas'],
+    tools: ['MongoDB', 'MongoDB Atlas', 'PostgreSQL', 'MySQL', 'Redis', 'SQL', 'Unique indexes'],
     proof: ['p2m', 'looksmatter', 'iac'],
   },
   {
@@ -120,10 +120,10 @@ export const skillGroups = [
     line: 'Multi-region servers, and serverless where it fits.',
     does: [
       'Multi-region AWS servers for our products',
-      'A serverless app: Lambda + API Gateway, S3 + CloudFront, CloudWatch alarms',
+      'Serverless e-commerce: S3 + CloudFront, API Gateway + Lambda, MongoDB Atlas',
       'VPC, EKS, WAF, KMS and Secrets Manager as Terraform modules',
     ],
-    tools: ['AWS', 'Lambda', 'API Gateway', 'S3', 'CloudFront', 'CloudWatch', 'ECR', 'EKS', 'WAF', 'Route 53', 'Secrets Manager'],
+    tools: ['AWS', 'Lambda', 'API Gateway', 'S3', 'CloudFront', 'EC2', 'EKS', 'ECR', 'CloudWatch', 'WAF', 'Route 53', 'Secrets Manager'],
     proof: ['p2m', 'iac', 'stores'],
   },
   {
@@ -136,7 +136,7 @@ export const skillGroups = [
       'Jenkins CI/CD into Amazon ECR and Kubernetes',
       'Debugging live clusters with K9s, kubectl, Grafana, Prometheus and Loki',
     ],
-    tools: ['Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions', 'Terraform', 'K9s', 'kubectl', 'APISIX', 'Grafana', 'Prometheus', 'Loki', 'Bitbucket'],
+    tools: ['Docker', 'Kubernetes', 'Helm', 'Jenkins', 'GitHub Actions', 'Terraform', 'K9s', 'kubectl', 'APISIX', 'Grafana', 'Prometheus', 'Loki'],
     proof: ['iac', 'looksmatter', 'gaming'],
   },
   {
@@ -149,12 +149,26 @@ export const skillGroups = [
       'n8n workflows that cut manual work across the company',
       'Shipping faster with Claude, Codex and GitHub Copilot',
     ],
-    tools: ['AI agents', 'n8n', 'Claude Code', 'OpenAI Codex', 'GitHub Copilot', 'Prompting'],
+    tools: ['AI agents', 'n8n', 'Claude Code', 'OpenAI Codex', 'GitHub Copilot', 'Claude', 'Prompting'],
     proof: [],
   },
 ];
 
-export const languages = ['Java', 'JavaScript', 'Python', 'C', 'C++'];
+export const languages = ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'SQL', 'Bash'];
+
+// Everything on the résumé's "Technical Skills" list, shown as marquee rows.
+// Names must match TechIcon's BY_NAME so each one gets its logo.
+export const stack = [
+  { key: 'lang', title: 'Languages', accent: '#ffb547', items: ['Java', 'JavaScript', 'TypeScript', 'Python', 'C', 'C++', 'SQL', 'Bash', 'HTML5', 'CSS3', 'SCSS'] },
+  { key: 'frontend', title: 'Frontend & Mobile', accent: '#39d6ff', items: ['React', 'Redux Toolkit', 'Three.js', 'Vite', 'Tailwind CSS', 'Material UI', 'Ant Design', 'Bootstrap', 'Ionic React', 'Capacitor', 'React Native', 'Flutter'] },
+  { key: 'backend', title: 'Backend & APIs', accent: '#7c9cff', items: ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'Microservices', 'API gateway', 'Webhooks', 'JWT', 'OAuth 2.0', 'System design'] },
+  { key: 'fintech', title: 'Payments & FinTech', accent: '#ffb547', items: ['Pay-in / Payout', 'Payment gateways', 'UPI', 'Payment state machines', 'KYC / KYB', 'Fraud checks', 'AES-256', 'HMAC-SHA256'] },
+  { key: 'data', title: 'Databases & Caching', accent: '#5eead4', items: ['MongoDB', 'MongoDB Atlas', 'PostgreSQL', 'MySQL', 'Redis', 'Data modelling', 'Unique indexes'] },
+  { key: 'cloud', title: 'Cloud · AWS', accent: '#60a5fa', items: ['AWS', 'EC2', 'EKS', 'ECR', 'Lambda', 'API Gateway', 'S3', 'CloudFront', 'ALB', 'Route 53', 'WAF', 'KMS', 'Secrets Manager', 'IAM', 'VPC', 'EFS', 'CloudWatch'] },
+  { key: 'devops', title: 'DevOps & IaC', accent: '#ff7a1a', items: ['Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'kubectl', 'K9s', 'Terraform', 'Jenkins', 'GitHub Actions', 'CI/CD', 'Git', 'Bitbucket', 'APISIX', 'Linux', 'SSH'] },
+  { key: 'obs', title: 'Observability & Testing', accent: '#4ade80', items: ['Grafana', 'Prometheus', 'Loki', 'CloudWatch', 'Jest', 'Postman', 'E2E testing'] },
+  { key: 'ai', title: 'AI & Automation', accent: '#c084fc', items: ['Claude Code', 'OpenAI Codex', 'GitHub Copilot', 'Claude', 'AI agents', 'n8n', 'Generative AI', 'Prompt engineering'] },
+];
 
 // How I deliver a product: the loop shown in chapter 03.
 export const delivery = [
@@ -174,18 +188,19 @@ export const projects = [
     category: 'FinTech · core product',
     domain: 'confidential',
     art: 'payments',
-    oneLiner: 'Pay-ins and payouts for merchants, with webhooks and Redis.',
+    oneLiner: 'Pay-ins and payouts for merchants in multiple countries.',
     role: 'Developer on our main product, from API to deployment',
-    stack: ['Node.js', 'Microservices', 'Redis', 'Webhooks', 'Docker', 'Kubernetes', 'AWS'],
+    stack: ['Node.js', 'Microservices', 'Redis', 'MongoDB', 'Webhooks', 'Docker', 'Kubernetes', 'AWS'],
     brief: 'Our main product is a payment aggregator: merchants collect money from customers (pay-in) and send money out (payout). The product name stays confidential.',
     built: [
       'Pay-in and payout flows for the P2M product',
       'Webhooks that tell merchants what happened to each payment',
-      'Redis in the transaction path',
+      'Redis for transaction-volume checks, so repeat lookups skip the database',
+      'Unique indexes on transaction ID and order ID, so a retry can never create a duplicate',
       'Multi-region AWS servers, Dockerfiles, Jenkins pipelines, ECR and Kubernetes deploys',
     ],
     flow: ['Customer pays', 'Pay-in API', 'Redis', 'Webhook', 'Merchant', 'Payout'],
-    outcome: 'Live in production for real merchants.',
+    outcome: 'Live in production for merchants in multiple countries.',
   },
   {
     id: 'fraudbuster',
@@ -232,17 +247,18 @@ export const projects = [
     category: 'Confidential · delivered end to end',
     domain: 'confidential',
     art: 'micro',
-    oneLiner: 'A real-time gaming product on 8+ microservices, with WebSockets and payment gateway integration.',
+    oneLiner: 'A real-time gaming product on 8+ services: Node/Express backends, dashboards, a Flutter app and a website.',
     role: 'Delivered it end to end, from the first service to launch',
-    stack: ['8+ microservices', 'WebSockets', 'Payment gateway', 'Docker', 'Kubernetes', 'CI/CD'],
+    stack: ['Node.js', 'Express', 'WebSockets', 'React', 'Vite', 'Flutter', 'Payment gateway', 'Docker', 'Kubernetes'],
     brief: 'A full real-time gaming product for a client. The name and details stay confidential.',
     built: [
-      '8+ microservices, designed and delivered as one product',
-      'Real-time updates for players over WebSockets',
-      'Payment gateway integration for real-money flows',
-      'Containers, pipelines and deployment through to launch',
+      'Master control: a React + Vite admin dashboard on a Node/Express backend with a WebSocket chat system',
+      'Player app in Flutter, on its own Node/Express backend',
+      'Reseller dashboard in React + Vite, with a Node/Express backend',
+      'Payment service in Node/Express, integrated with the payment gateway',
+      'A React website, plus the containers, pipelines and deployment through to launch',
     ],
-    flow: ['Player', 'WebSockets', '8+ services', 'Payment gateway', 'Launch'],
+    flow: ['Flutter app', 'Node/Express APIs', 'WebSocket chat', 'Payment service', 'Admin + reseller'],
     outcome: 'Delivered end to end.',
   },
   {
@@ -291,11 +307,11 @@ export const projects = [
     art: 'stores',
     oneLiner: 'Online stores for fashion, accessories, sweets, meat and sports goods.',
     role: 'Built them end to end, at Assure Technologies and as a freelancer',
-    stack: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS', 'AWS Lambda'],
+    stack: ['React', 'Node.js', 'MongoDB Atlas', 'Tailwind CSS', 'AWS Lambda', 'API Gateway', 'S3', 'CloudFront'],
     brief: 'Real businesses that needed to sell online: catalogue, cart, checkout and an admin to run it all.',
     built: [
       '10+ stores across clothing, accessories, sweets, meat, sports goods and more, all live',
-      'One runs serverless: Lambda + API Gateway behind, S3 + CloudFront in front, CloudWatch alarms',
+      'Serverless builds: S3 + CloudFront in front, API Gateway + Lambda behind, MongoDB Atlas for data',
     ],
     flow: ['Catalogue', 'Cart', 'Checkout', 'Order admin'],
     outcome: 'All live and selling.',
@@ -470,7 +486,7 @@ export const incidents = [
 
 export const beyond = [
   { k: 'Education', title: 'B.Sc. Computer Science', sub: 'Sri Ram Nallamani Yadava College of Arts & Science · 2021–2024 · 8.65 CGPA' },
-  { k: 'Certified', title: 'MERN Stack', sub: 'HCL GUVI · IIT Madras Research Park' },
-  { k: 'Practice', title: '150+ DSA problems', sub: 'Java · LeetCode, GeeksforGeeks, CodeKata' },
+  { k: 'Certified', title: 'Python · MERN Full Stack', sub: 'Certified Python Developer, LIVEWIRE India (2023) · MERN Full Stack, HCL GUVI (2024)' },
+  { k: 'Practice', title: '150+ DSA problems', sub: 'Java and C/C++ · LeetCode, GeeksforGeeks, CodeKata' },
   { k: 'Writing', title: 'Daily LinkedIn posts', sub: 'Real development, DevOps and AI-automation problems, and how I solved them' },
 ];

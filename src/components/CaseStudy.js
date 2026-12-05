@@ -3,6 +3,7 @@ import { animate, stagger, svg } from 'animejs';
 import { projects } from '../data/profile';
 import { prefersReduced } from '../lib/motion';
 import WorkArt from './WorkArt';
+import { TechChip } from './TechIcon';
 
 // Animated flow diagram: nodes connected by a line, with a packet travelling through.
 function Flow({ steps }) {
@@ -155,7 +156,7 @@ export default function CaseStudy({ id, origin, onClose, onNav }) {
 
           <section className="cs-anim">
             <h3 className="cs-h">Stack</h3>
-            <div className="cs-stack">{p.stack.map((s) => <span className="chip" key={s}>{s}</span>)}</div>
+            <div className="cs-stack">{p.stack.map((s) => <TechChip key={s} name={s} />)}</div>
           </section>
 
           <button type="button" className="cs-next cs-anim" onClick={() => onNav(1)} data-cursor="Next">

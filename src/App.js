@@ -5,6 +5,7 @@ import Nav from './components/Nav';
 import Hero from './components/Hero';
 import Who from './components/Who';
 import SkillTour from './components/SkillTour';
+import Stack from './components/Stack';
 import Delivery from './components/Delivery';
 import WorkTour from './components/WorkTour';
 import CaseStudy from './components/CaseStudy';
@@ -51,6 +52,7 @@ export default function App() {
         <Hero />
         <Who />
         <SkillTour onOpen={openCase} />
+        <Stack />
         <Delivery />
         <WorkTour onOpen={openCase} />
         <Journey />

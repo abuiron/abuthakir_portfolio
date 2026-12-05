@@ -4,6 +4,7 @@ import { earlier, projects } from '../data/profile';
 import { onceInView, prefersReduced } from '../lib/motion';
 import { scrub } from '../lib/scroll';
 import WorkArt from './WorkArt';
+import { TechChip } from './TechIcon';
 
 const isNarrow = () => window.matchMedia('(max-width: 900px)').matches;
 
@@ -104,7 +105,7 @@ export default function WorkTour({ onOpen }) {
                 <p className="wp-one">{p.oneLiner}</p>
                 <p className="wp-role"><span>My role</span>{p.role}</p>
                 <div className="wp-stack">
-                  {p.stack.slice(0, 5).map((s) => <span className="chip" key={s}>{s}</span>)}
+                  {p.stack.slice(0, 5).map((s) => <TechChip key={s} name={s} />)}
                 </div>
                 <div className="wp-actions">
                   <button type="button" className="btn primary" onClick={(e) => onOpen(p.id, e)} data-cursor="Open">Open case study</button>

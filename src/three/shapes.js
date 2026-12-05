@@ -331,6 +331,7 @@ export const SCENES = {
   'skill-cloud': { shape: 'cloud', my: 0.44, ms: 0.62, x: 0.5, y: 0, s: 1.05, rx: 0.12, ry: 0, wobble: true, a: '#60a5fa', b: '#e0f2fe', op: 0.85 },
   'skill-devops': { shape: 'infinity', my: 0.44, ms: 0.62, x: 0.5, y: 0, s: 1, rx: 0.35, ry: 0, wobble: true, a: '#ff7a1a', b: '#ffb547', op: 0.95 },
   'skill-ai': { shape: 'neural', my: 0.44, ms: 0.62, x: 0.5, y: 0, s: 1, rx: 0.15, ry: -0.55, wobble: true, a: '#c084fc', b: '#39d6ff', op: 0.95 },
+  stack: { shape: 'galaxy', x: 0, y: 0.1, s: 1.35, rx: 1.05, spin: 0.04, a: '#39d6ff', b: '#c084fc', op: 0.2, mop: 0.14 },
   delivery: { shape: 'torus', x: 0.36, y: 0, s: 1.05, rx: 1.2, spin: 0.14, a: '#ffb547', b: '#39d6ff', op: 0.5, mop: 0.14 },
   work: { shape: 'galaxy', x: 0, y: -0.15, s: 1.2, rx: 0.95, spin: 0.05, a: '#39d6ff', b: '#ff7a1a', op: 0.32, mop: 0.22 },
   journey: { shape: 'climb', x: 0.58, y: 0, s: 0.85, rx: 0.15, spin: 0.2, a: '#ffb547', b: '#39d6ff', op: 0.55, mop: 0.18 },
